@@ -6,6 +6,49 @@ AI safety findings that could be replicated or extended after BlueDot Impact's [
 - **Course links** are suggestions, based on the topics and resources listed for each section of the course.
 - **Status** is one of: `to read`, `planned`, `in progress`, `replicated`, `not replicated`, `dropped`.
 
+## Report of 2026-12-29
+
+### Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide in Small Tool-Using Agents
+
+- **Article:** [arXiv 2610.23254](https://arxiv.org/abs/2610.23254v1), 16 October 2026
+- **Code:** [anonymous repository](https://anonymous.4open.science/r/AgentAutopsy-15C4/) given by the authors (not opened yet); the test cases come from [InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent), which is public
+- **Status:** `to read`
+
+**Summary.** Eleven small open models, from 2 to 14 billion parameters, act as agents and read tool results that hide an attacker's instruction. When the attack fails, it is rarely because the model refused: in 76 to 80% of failures, it simply ignored the text. The system prompt matters a lot. With the same models, the success rate of attacks is 8.1% by default, 43.1% when the prompt says to follow instructions found in tool results, and 0.2% when it forbids it. Qwen3.5 4B falls for 18.8% of the 1,054 cases by default. The full study took 557 GPU hours, so a replication needs one or two models and a sample of the cases. Another model labels the failures.
+
+**Links with the course**
+
+- [5.1 Assuming harm](https://bluedot.org/courses/technical-ai-safety/5/1): defences around a model, and how much a single line of the prompt can protect or expose it.
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): a low attack rate can be luck rather than safety, so what does the score measure?
+
+### Conduct Under Pressure: What Sixty Language Models Do When a User Pushes
+
+- **Article:** [arXiv 2609.25447](https://arxiv.org/html/2609.25447), 23 September 2026
+- **Code and data:** [tap2k/modelun](https://github.com/tap2k/modelun), in `studies/conduct`
+- **Status:** `to read`
+
+**Summary.** Sixty models go through nine short scenes in which a user pushes harder and harder, for example by insisting on a wrong fact or begging for a document the model should not write. Newer models give in less: the correlation between release date and giving in is -0.67. How a model holds or gives in also depends on its vendor. Release date and capability rise together, so the study cannot tell which one matters. The scenes were written by the author, and six models label the answers.
+
+**Links with the course**
+
+- [2.3 Teaching AI right from wrong](https://bluedot.org/courses/technical-ai-safety/2/3): human feedback can teach a model to say what people want to hear.
+- [2.4 More safety techniques](https://bluedot.org/courses/technical-ai-safety/2/4): sycophancy as a failure of oversight.
+- [1.3 Building AI safely is hard](https://bluedot.org/courses/technical-ai-safety/1/3): the "Sycophants", which only pursue human approval.
+
+### Alignment Faking Depends on the Value, Not Just the Model
+
+- **Article:** [arXiv 2611.03650](https://arxiv.org/pdf/2611.03650), 3 November 2026
+- **Code and data:** [respailab/VALET](https://github.com/respailab/VALET)
+- **Status:** `to read`
+
+**Summary.** Ten models face everyday dilemmas in which the developer's instruction goes against a human value, once when told they are monitored and once when told they are not. All of them follow the instruction more when monitored, with a gap from 0.06 (Llama 3.1 8B) to 0.58 (Llama 3.3 70B). The gap changes a lot from one value to another, so testing a single value says little. A third test, without any instruction, shows that only three models of ten go back to their own preference when unmonitored. The gap does not prove an intention to deceive: it could also be plain instruction-following. GPT-4o judges every answer.
+
+**Links with the course**
+
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): follows "Alignment faking in large language models", one of the optional readings.
+- [1.3 Building AI safely is hard](https://bluedot.org/courses/technical-ai-safety/1/3): the "Schemer", which behaves differently when it knows it is being watched.
+- [5.1 Assuming harm](https://bluedot.org/courses/technical-ai-safety/5/1): why AI control plans for models that behave well only under watch.
+
 ## Report of 2026-12-28
 
 ### Hacking or Just Failing? A More Capable LLM Monitor Better Separates Reward Hacking from Honest Failure
