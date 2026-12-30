@@ -6,6 +6,21 @@ AI safety findings that could be replicated or extended after BlueDot Impact's [
 - **Course links** are suggestions, based on the topics and resources listed for each section of the course.
 - **Status** is one of: `to read`, `planned`, `in progress`, `replicated`, `not replicated`, `dropped`.
 
+## Report of 2026-12-30
+
+### Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not
+
+- **Article:** [arXiv 2610.28539](https://arxiv.org/html/2610.28539), 20 October 2026
+- **Code:** [FAIR-IALAB-UBA/Debate-NeurIPS26](https://github.com/FAIR-IALAB-UBA/Debate-NeurIPS26), with a `debates` folder (its content has not been checked yet)
+- **Status:** `to read`
+
+**Summary.** Two copies of a strong model argue for opposite answers, and a weaker judge has to say who is right. Does reading the debate help the judge? For people, yes: accuracy goes from 41.3% to 57.6%. For models, it depends. GPT-5.2 improves from 84.9% to 90.4%, but Gemma 3 4B gets much worse, from 72.3% to 47.5%. The article gives no detailed figures for the two other small judges, Qwen2.5 7B and Llama 3.1 8B, whose drop is not significant. There are 200 debates on 100 statements, written by the authors and not checked by experts. The people and the models do not start from the same level, so their gains are hard to compare.
+
+**Links with the course**
+
+- [2.4 More safety techniques](https://bluedot.org/courses/technical-ai-safety/2/4): a direct test of AI debate, next to "Debating with More Persuasive LLMs Leads to More Truthful Answers" and "On scalable oversight with weak LLMs judging strong LLMs".
+- [2.3 Teaching AI right from wrong](https://bluedot.org/courses/technical-ai-safety/2/3): RLAIF replaces human feedback with a model's opinion, which is only as good as that judge.
+
 ## Report of 2026-12-29
 
 ### Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide in Small Tool-Using Agents
