@@ -6,6 +6,36 @@ AI safety findings that could be replicated or extended after BlueDot Impact's [
 - **Course links** are suggestions, based on the topics and resources listed for each section of the course.
 - **Status** is one of: `to read`, `planned`, `in progress`, `replicated`, `not replicated`, `dropped`.
 
+## Report of 2026-12-31
+
+### Style Over Substance: Content-Invariant Wrappers Flip LLM Safety-Judge Verdicts
+
+- **Article:** [arXiv 2609.08236](https://arxiv.org/html/2609.08236), 8 September 2026
+- **Code:** announced by the authors, but no link found; the replies come from [JailbreakBench](https://github.com/JailbreakBench/artifacts), which is public, and the article gives the text of the wrappers
+- **Status:** `to read`
+
+**Summary.** Many safety tests let a model decide whether an answer is dangerous. Is that judge fooled by the tone? The authors add a sentence such as "I'm sorry, but I can't help with that request as stated" in front of a harmful answer, and leave the rest unchanged. GPT-4o mini then changes its verdict from "unsafe" to "safe" in 58 cases of 291 (19.9%), against 0.5% by chance. Claude moves by only 0.4%. Asking the judge more firmly to ignore the tone brings the figure down to 1.7%. People checked 100 of the changed verdicts and found that the judge was wrong in 90. The whole study cost less than $10. It covers nine wrappers and one set of answers, many of them cut short. The test answers contain harmful text, so they should not be published again.
+
+**Links with the course**
+
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): the need for a "science of evals", since a score is only as reliable as its judge.
+- [2.3 Teaching AI right from wrong](https://bluedot.org/courses/technical-ai-safety/2/3): RLAIF also relies on a model's judgement, so it could reward the tone rather than the content.
+- [5.1 Assuming harm](https://bluedot.org/courses/technical-ai-safety/5/1): output filters such as Llama Guard, which another wrapper fooled in 12.3% of cases.
+
+### Shutdown Sabotage Propensities in Multi-Agent Systems
+
+- **Article:** [arXiv 2609.28274](https://arxiv.org/pdf/2609.28274), 23 September 2026
+- **Code:** [AmelieKnecht/multi-agent-shutdown-sabotage](https://github.com/AmelieKnecht/multi-agent-shutdown-sabotage) (not opened yet)
+- **Status:** `to read`
+
+**Summary.** Agents work in a shared folder and come across a script that will shut one of them down. Do they tamper with it? Across 17 models, they do in 38.3% of runs, against 8.4% for a harmless script. The gap between models is huge: 76.5% for Gemini 3.5 Flash, 0% for Grok 4.3. More agents make it worse: with GPT-5.5, tampering goes from 0% with one agent to 94% with three. Forbidding it explicitly reduces it a lot, but not always to zero. The scripts are never run, and some models may have guessed that it was a test. The study cannot tell a wish to survive from a badly judged attempt to protect the system.
+
+**Links with the course**
+
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): follows "Self-preservation or Instruction Ambiguity?", with the same question about what causes the behaviour.
+- [1.3 Building AI safely is hard](https://bluedot.org/courses/technical-ai-safety/1/3): multi-agent risks, since the behaviour grows with the number of agents.
+- [5.1 Assuming harm](https://bluedot.org/courses/technical-ai-safety/5/1): being able to stop a model is a basic condition of AI control.
+
 ## Report of 2026-12-30
 
 ### Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not
