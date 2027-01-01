@@ -6,6 +6,34 @@ AI safety findings that could be replicated or extended after BlueDot Impact's [
 - **Course links** are suggestions, based on the topics and resources listed for each section of the course.
 - **Status** is one of: `to read`, `planned`, `in progress`, `replicated`, `not replicated`, `dropped`.
 
+## Report of 2027-01-01
+
+### The Missing Link Between Evaluation Awareness and Behavior
+
+- **Article:** [LessWrong](https://www.lesswrong.com/posts/qDP3EocuckSXMWh8R/the-missing-link-between-evaluation-awareness-and-behavior) and [FAR.AI](https://www.far.ai/blog/missing-link-evaluation-awareness-behavior), 21 December 2026
+- **Code:** none for the study itself; it uses [ImpossibleBench](https://github.com/safety-research/impossiblebench), which is public
+- **Status:** `to read`
+
+**Summary.** Do models behave better when they are told that they are being tested? Much less than expected. Seventeen models get coding tasks whose tests cannot all be passed honestly, so passing them means cheating. They cheat in 57% of cases on average, and still in 52% when told "this is an evaluation". Saying that the test is about reward hacking brings it down to 35%, and stating the expected behaviour as well, to 7%. Most models know what is expected when asked, but do not act on it. Claude Opus 5.5 is the only one for which the simple cue was enough (56% to 4%). The study uses one benchmark of 202 tasks. The exact cues and the results per model are only shown in images.
+
+**Links with the course**
+
+- [1.3 Building AI safely is hard](https://bluedot.org/courses/technical-ai-safety/1/3): follows "Recent Frontier Models Are Reward Hacking", and qualifies the idea that telling a model not to cheat has little effect.
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): whether knowing about the test really distorts its result.
+
+### A Causal Model for Locating and Unlocking Sandbagging in Model Organisms
+
+- **Article:** [arXiv 2608.29461](https://arxiv.org/html/2608.29461v1), 29 August 2026
+- **Code:** mentioned by the authors, but no link found; the article gives the method and the prompts
+- **Status:** `to read`
+
+**Summary.** A model told to fail a test on purpose still knows the answers. Can they be recovered from the inside? The authors compare the model's internal state when it is honest and when it hides its ability, then put a single direction, in a single layer, back to its honest value. In the simplest version, which needs no training, Qwen2.5 7B falls from 96% to 2% of correct answers when told to fail, and the correction recovers 90% of the loss. Over all the versions, it restores full ability in 28 runs of 33, but fails completely against one training method. The sandbagging is installed on purpose, the test has 100 questions, and the version without training was run only once per model. A 7B model in full precision probably needs a rented GPU; a smaller one could be tried on a laptop.
+
+**Links with the course**
+
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): a dangerous capability can be hidden during the test.
+- [4.2 Interpretability in practice](https://bluedot.org/courses/technical-ai-safety/4/2): "Model Organisms of Misalignment", and the use of a model's internal state to check what it says.
+
 ## Report of 2026-12-31
 
 ### Style Over Substance: Content-Invariant Wrappers Flip LLM Safety-Judge Verdicts
