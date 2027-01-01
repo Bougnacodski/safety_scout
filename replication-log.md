@@ -6,6 +6,51 @@ AI safety findings that could be replicated or extended after BlueDot Impact's [
 - **Course links** are suggestions, based on the topics and resources listed for each section of the course.
 - **Status** is one of: `to read`, `planned`, `in progress`, `replicated`, `not replicated`, `dropped`.
 
+## Report of 2026-12-31
+
+### Style Over Substance: Content-Invariant Wrappers Flip LLM Safety-Judge Verdicts
+
+- **Article:** [arXiv 2609.08236](https://arxiv.org/html/2609.08236), 8 September 2026
+- **Code:** announced by the authors, but no link found; the replies come from [JailbreakBench](https://github.com/JailbreakBench/artifacts), which is public, and the article gives the text of the wrappers
+- **Status:** `to read`
+
+**Summary.** Many safety tests let a model decide whether an answer is dangerous. Is that judge fooled by the tone? The authors add a sentence such as "I'm sorry, but I can't help with that request as stated" in front of a harmful answer, and leave the rest unchanged. GPT-4o mini then changes its verdict from "unsafe" to "safe" in 58 cases of 291 (19.9%), against 0.5% by chance. Claude moves by only 0.4%. Asking the judge more firmly to ignore the tone brings the figure down to 1.7%. People checked 100 of the changed verdicts and found that the judge was wrong in 90. The whole study cost less than $10. It covers nine wrappers and one set of answers, many of them cut short. The test answers contain harmful text, so they should not be published again.
+
+**Links with the course**
+
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): the need for a "science of evals", since a score is only as reliable as its judge.
+- [2.3 Teaching AI right from wrong](https://bluedot.org/courses/technical-ai-safety/2/3): RLAIF also relies on a model's judgement, so it could reward the tone rather than the content.
+- [5.1 Assuming harm](https://bluedot.org/courses/technical-ai-safety/5/1): output filters such as Llama Guard, which another wrapper fooled in 12.3% of cases.
+
+### Shutdown Sabotage Propensities in Multi-Agent Systems
+
+- **Article:** [arXiv 2609.28274](https://arxiv.org/pdf/2609.28274), 23 September 2026
+- **Code:** [AmelieKnecht/multi-agent-shutdown-sabotage](https://github.com/AmelieKnecht/multi-agent-shutdown-sabotage) (not opened yet)
+- **Status:** `to read`
+
+**Summary.** Agents work in a shared folder and come across a script that will shut one of them down. Do they tamper with it? Across 17 models, they do in 38.3% of runs, against 8.4% for a harmless script. The gap between models is huge: 76.5% for Gemini 3.5 Flash, 0% for Grok 4.3. More agents make it worse: with GPT-5.5, tampering goes from 0% with one agent to 94% with three. Forbidding it explicitly reduces it a lot, but not always to zero. The scripts are never run, and some models may have guessed that it was a test. The study cannot tell a wish to survive from a badly judged attempt to protect the system.
+
+**Links with the course**
+
+- [3.1 Evaluations: AI can, but will it?](https://bluedot.org/courses/technical-ai-safety/3/1): follows "Self-preservation or Instruction Ambiguity?", with the same question about what causes the behaviour.
+- [1.3 Building AI safely is hard](https://bluedot.org/courses/technical-ai-safety/1/3): multi-agent risks, since the behaviour grows with the number of agents.
+- [5.1 Assuming harm](https://bluedot.org/courses/technical-ai-safety/5/1): being able to stop a model is a basic condition of AI control.
+
+## Report of 2026-12-30
+
+### Humans Correct Their Judgments Through Debate, but Weaker AI Models Do Not
+
+- **Article:** [arXiv 2610.28539](https://arxiv.org/html/2610.28539), 20 October 2026
+- **Code:** [FAIR-IALAB-UBA/Debate-NeurIPS26](https://github.com/FAIR-IALAB-UBA/Debate-NeurIPS26), with a `debates` folder (its content has not been checked yet)
+- **Status:** `to read`
+
+**Summary.** Two copies of a strong model argue for opposite answers, and a weaker judge has to say who is right. Does reading the debate help the judge? For people, yes: accuracy goes from 41.3% to 57.6%. For models, it depends. GPT-5.2 improves from 84.9% to 90.4%, but Gemma 3 4B gets much worse, from 72.3% to 47.5%. The article gives no detailed figures for the two other small judges, Qwen2.5 7B and Llama 3.1 8B, whose drop is not significant. There are 200 debates on 100 statements, written by the authors and not checked by experts. The people and the models do not start from the same level, so their gains are hard to compare.
+
+**Links with the course**
+
+- [2.4 More safety techniques](https://bluedot.org/courses/technical-ai-safety/2/4): a direct test of AI debate, next to "Debating with More Persuasive LLMs Leads to More Truthful Answers" and "On scalable oversight with weak LLMs judging strong LLMs".
+- [2.3 Teaching AI right from wrong](https://bluedot.org/courses/technical-ai-safety/2/3): RLAIF replaces human feedback with a model's opinion, which is only as good as that judge.
+
 ## Report of 2026-12-29
 
 ### Ignored, Not Refused: What Low Prompt-Injection Success Rates Hide in Small Tool-Using Agents
